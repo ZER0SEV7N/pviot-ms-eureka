@@ -1,6 +1,15 @@
+server:
+  port: 8761
+
 spring:
   application:
     name: ms-eureka
   config:
     import:
-      - "optional:configserver:http://localhost:8888"
+      - "optional:configserver:${CONFIG_SERVER_URI:http://localhost:8888}"
+
+# The registry does not need to register with itself nor fetch the registry.
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
